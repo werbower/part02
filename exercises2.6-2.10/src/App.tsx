@@ -7,11 +7,18 @@ const [persons, setPersons] = useState<Person[]>([
     { name: 'Arto Hellas' }
   ]) 
   const [newName, setNewName] = useState('')
+
+  const canAddName = (name: string) => !persons.some(person=> person.name === name)
   
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     const name = newName
+    if (!canAddName(name)) {
+      alert(`${newName} is already added to phonebook`)
+      return
+    }
     
+    setNewName('')
     setPersons([...persons, {name}])
   }
 
