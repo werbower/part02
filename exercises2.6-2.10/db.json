@@ -38,9 +38,14 @@
       "id": "4"
     },
     {
-      "name": "John Smith",
+      "name": "john smith",
       "number": "123-456",
-      "id": "yaZ1naC-XDY"
+      "id": "_Xewm-JoWw0"
+    },
+    {
+      "name": "mary poppens",
+      "number": "65454654-4565465",
+      "id": "AgYj7caJfbU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

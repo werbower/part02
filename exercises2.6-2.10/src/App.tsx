@@ -4,7 +4,7 @@ import AddForm from "./components/add-form"
 import Persons from "./components/persons"
 import { apiService } from "./api-service"
 
-export type Person = { name: string, number: string, id: number }
+export type Person = { name: string, number: string, id: number|number }
 
 function App() {
   const [persons, setPersons] = useState<Person[]>([])
@@ -34,10 +34,18 @@ function App() {
       setNewName('')
       setPersons([...persons, newPerson])
     })
-
-
   }
 
+  const handlePersonDelete = (id: number|string) => {
+    const found = persons.find(p=> p.id === id)
+    if (!confirm(`delete ${found?.name}?`))
+      return
+    
+    apiService.delete(id).then(() => {
+      setPersons(persons.filter(person=> person.id !== id))
+    })
+  }
+  
   const filteredPersons = persons.filter(person => !searchTerm ||
     person.name.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase()))
 
@@ -48,7 +56,7 @@ function App() {
       <AddForm handleSubmit={handleSubmit} newName={newName} setNewName={setNewName} newPhoneNumber={newPhoneNumber}
         setNewPhoneNumber={setNewPhoneNumber} />
 
-      <Persons filteredPersons={filteredPersons} />
+      <Persons filteredPersons={filteredPersons} handlePersonDelete={handlePersonDelete}/>
     </div>
   )
 }
