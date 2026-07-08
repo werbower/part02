@@ -39,13 +39,18 @@
     },
     {
       "name": "john smith",
-      "number": "123-456",
+      "number": "77777-666666",
       "id": "_Xewm-JoWw0"
     },
     {
       "name": "mary poppens",
-      "number": "65454654-4565465",
+      "number": "456456456-123123123",
       "id": "AgYj7caJfbU"
+    },
+    {
+      "name": "kent bleck",
+      "number": "999-222",
+      "id": "OzINGgznn58"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
