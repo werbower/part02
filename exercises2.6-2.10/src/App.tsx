@@ -2,9 +2,9 @@ import { useEffect, useState, type SubmitEvent } from "react"
 import Filter from "./components/filter"
 import AddForm from "./components/add-form"
 import Persons from "./components/persons"
-import axios from "axios"
+import { apiService } from "./api-service"
 
-export type Person = { name: string, number: string }
+export type Person = { name: string, number: string, id: number }
 
 function App() {
   const [persons, setPersons] = useState<Person[]>([])
@@ -12,12 +12,11 @@ function App() {
   const [newPhoneNumber, setNewPhoneNumber] = useState('')
   const [searchTerm, setSearchTerm] = useState('')
 
-  useEffect(()=> {
-    axios.get('http://localhost:3001/persons')
-    .then(response => {
-      setPersons(response.data)
+  useEffect(() => {
+    apiService.get().then(response => {
+      setPersons(response)
     })
-    
+
   }, [])
 
   const canAddName = (name: string) => !persons.some(person => person.name === name)
@@ -30,9 +29,13 @@ function App() {
       return
     }
 
-    setNewPhoneNumber('')
-    setNewName('')
-    setPersons([...persons, { name, number: newPhoneNumber }])
+    apiService.post({ name, number: newPhoneNumber }).then(newPerson => {
+      setNewPhoneNumber('')
+      setNewName('')
+      setPersons([...persons, newPerson])
+    })
+
+
   }
 
   const filteredPersons = persons.filter(person => !searchTerm ||
