@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-import { useApp } from './app-state'
+import { useApp, type Country } from './app-state'
 import './App.css'
 
 function App() {
@@ -8,8 +8,12 @@ function App() {
 
   const load = useApp((state) => state.load)
   const searchF = useApp((state) => state.search)
-
   const searchResults = useApp((state) => state.searchResults)
+  const view = useApp(state => state.view)
+  const setView = useApp(state => state.setView)
+
+
+
   const [searchInput, setSearch] = useState('')
 
   useEffect(() => load(), [])
@@ -21,7 +25,7 @@ function App() {
   const searchLength = searchResults.length
   const showTooMany = searchLength > 10
   const showList = searchLength > 1 && searchLength < 11
-  const showOne = searchLength === 1 && searchResults[0]
+
 
 
   return (
@@ -33,23 +37,21 @@ function App() {
       <br />
 
       {showTooMany && <><div>Too many matches, specify another filter</div></>}
-      {showList && searchResults.map(country => <div key={country.name.common}>{country.name.common}</div>)}
-      {!!showOne && <>
-        <h1>{showOne.name.common}</h1>
-        <div>Capital {showOne.capital[0]}</div>
-        <div>Area {showOne.area}</div>
+      {showList && searchResults.map(country => <div key={country.name.common}>
+        {country.name.common} &nbsp;<button onClick={() => setView(country)}>Show</button></div>)}
+      {!!view && <>
+        <h1>{view.name.common}</h1>
+        <div>Capital {view.capital?.[0]}</div>
+        <div>Area {view.area}</div>
         <h1>Languages</h1>
         <ul>
-        {Object.values(showOne.languages).map(lang => {
-          return <li key={lang}> {lang} </li>
-        })}
+          {Object.values(view.languages).map(lang => {
+            return <li key={lang}> {lang} </li>
+          })}
         </ul>
         <br />
-        <img src={showOne.flags.png || showOne.flags.svg}></img>
-
+        <img src={view.flags.png || view.flags.svg}></img>
       </>}
-
-
     </>
   )
 }
