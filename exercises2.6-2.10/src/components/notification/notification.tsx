@@ -8,7 +8,7 @@ export default function Notification(props: NotificationBody) {
 
 
     return(<>
-    <div className={`${props.type} ${styles.notification}` }>
+    <div className={ `${styles.notification} ${styles[props.type]}` }>
         {props.message}
     </div>
 

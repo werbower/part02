@@ -46,11 +46,6 @@
       "name": "mary poppens",
       "number": "456456456-123123123",
       "id": "AgYj7caJfbU"
-    },
-    {
-      "name": "john black",
-      "number": "456-456",
-      "id": "lYJ417qOaDA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

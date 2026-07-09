@@ -14,27 +14,28 @@ function App() {
   const [newPhoneNumber, setNewPhoneNumber] = useState('')
   const [searchTerm, setSearchTerm] = useState('')
 
-  const [showNotification, setShowNotification] = useState<(NotificationBody&{id: number}) | null>(null)
+  const [showNotification, setShowNotification] = useState<(NotificationBody & { id: number }) | null>(null)
+
+  const showNotif = (notifBody: NotificationBody) => {
+    if (showNotification?.id) clearTimeout(showNotification.id)
+    const id = setTimeout(() => setShowNotification(null), 3000)
+    setShowNotification({ ...notifBody, id })
+  }
 
   useEffect(() => {
     apiService.get().then(response => {
       setPersons(response)
     })
-
   }, [])
 
   const exists = (name: string) => persons.find(person => person.name === name)
 
-  const showNotif = (notifBody: NotificationBody)=> {
-    if (showNotification?.id) clearTimeout(showNotification.id)
-    const id = setTimeout(() => setShowNotification(null), 3000)
-    setShowNotification({...notifBody, id})
-  }
+
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    const name = (newName||'').trim()
+    const name = (newName || '').trim()
     if (!name) return
 
     const found = exists(newName)
@@ -43,7 +44,7 @@ function App() {
         setNewPhoneNumber('')
         setNewName('')
         setPersons([...persons, newPerson])
-        showNotif({ type: 'success', message: `Added ${name}`})
+        showNotif({ type: 'success', message: `Added ${name}` })
       })
       return
     }
@@ -53,7 +54,11 @@ function App() {
         setNewPhoneNumber('')
         setNewName('')
         setPersons(persons.map(p => p.id !== found.id ? p : result))
-        showNotif({ type: 'success', message: `Updated ${name}`})
+        showNotif({ type: 'success', message: `Updated ${name}` })
+      }).catch(e => {
+        if (e.response.status == 404)
+          showNotif({ type: 'failure', message: `Information of ${name} has already been removed from server` })
+
       })
       return
     }
@@ -76,7 +81,7 @@ function App() {
   return (
     <div>
       <h2>Phonebook</h2>
-      {!!showNotification && <Notification type={showNotification.type} message={showNotification.message}/>}
+      {!!showNotification && <Notification type={showNotification.type} message={showNotification.message} />}
       <Filter searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
       <AddForm handleSubmit={handleSubmit} newName={newName} setNewName={setNewName} newPhoneNumber={newPhoneNumber}
         setNewPhoneNumber={setNewPhoneNumber} />
