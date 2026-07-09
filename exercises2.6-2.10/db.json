@@ -48,9 +48,9 @@
       "id": "AgYj7caJfbU"
     },
     {
-      "name": "kent bleck",
-      "number": "999-222",
-      "id": "OzINGgznn58"
+      "name": "john black",
+      "number": "456-456",
+      "id": "lYJ417qOaDA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
